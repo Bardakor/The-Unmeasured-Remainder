@@ -366,3 +366,26 @@ timestamp.
   Kane, Díaz, Haaland, Mbappé and Lewandowski: part of the difference
   between the two answers is the ordering statistic, not the correction.
   (d) Ties in median rank are broken by mean rank.
+- **A26 (2026-12-04), after every result: presentation only.** No analysis
+  is added, removed or rerun, and no number changes. A critical review of
+  the first public version of the paper found that it claimed more than its
+  analysis supports. Four things change in how the results are reported.
+  (i) A25 made the corrected mixture "the paper's main ranking". That label
+  is withdrawn. The paper's headline is the registered result on H1 and H2:
+  public match data do not decide the ranking. The corrected mixture is
+  reported as an exploratory ranking beside the registered one, and only
+  what holds under both, and under every variant that was run, is stated as
+  a finding. The rules of A25 and the results they gave are unchanged, and
+  the registered ranking is still reported in full. (ii) The quantity that
+  M4 estimates is described as what it is: the share of the reliable,
+  player-attributed variance of RAPM that five box-score rates do not
+  predict linearly. It is not described as a share of a player's ability or
+  of his true impact, and the paper says that M4 does not identify what the
+  remainder contains. (iii) P(#1) and P(i above j) are described as shares
+  of the mixture's draws, conditional on the factorial of definitions, the
+  weights, the game bootstrap and the Gaussian model of the unexplained
+  term; they are not called probabilities that a player was the best.
+  (iv) The paper is reorganised into a main text and appendices. The full
+  methods, the results of every module and the list of amendments move to
+  appendices; every registered result is still reported. H1–H8 stay decided
+  by the registered analysis.
