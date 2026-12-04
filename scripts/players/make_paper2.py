@@ -1878,7 +1878,8 @@ def table_recovery() -> str:
 
 
 def _editions(text: object) -> str:
-    """'2021;2022;2023;2026' -> '21--23, 26'."""
+    """'2021;2022;2023;2026' -> '21--23,26' (no space after a comma: the pool table's
+    two panels need the width for the gaps between columns)."""
     if not isinstance(text, str) or not text:
         return ""
     years = sorted(int(y) % 100 for y in text.split(";"))
@@ -1888,7 +1889,7 @@ def _editions(text: object) -> str:
             runs[-1].append(y)
         else:
             runs.append([y])
-    return ", ".join(f"{r[0]}--{r[-1]}" if len(r) > 2 else ", ".join(map(str, r)) for r in runs)
+    return ",".join(f"{r[0]}--{r[-1]}" if len(r) > 2 else ",".join(map(str, r)) for r in runs)
 
 
 # Mapping methods other than the default (name and Ballon d'Or club) are marked.
@@ -1919,7 +1920,12 @@ def table_pool() -> str:
     lines = [line(r) for _, r in pool.iterrows()]
     half = (len(lines) + 1) // 2
     header = [row(["Player", "Grp", "V1", "BdO", "TM id", "Min."])]
-    colspec = "@{}llcllr@{}"
+    # Wider gaps where two filled columns meet (name|Grp, BdO|TM id, TM id|Min.), narrower
+    # around Grp and V1, whose headers already leave white space; what is left of the line
+    # goes between the two panels.
+    gap = r"@{\hspace{%spt}}"
+    colspec = "@{}l" + gap % 4.5 + "l" + gap % 2.8 + "c" + gap % 2.8 + "l"
+    colspec += gap % 5.5 + "l" + gap % 4.5 + "r@{}"
     note = (
         r"\par\smallskip\raggedright BdO: Ballon d'Or editions 2021--2026 in which he was "
         r"ranked. TM id: Transfermarkt identifier, mapped by name and a club the Ballon d'Or "
@@ -1927,7 +1933,7 @@ def table_pool() -> str:
         r"name candidate; $^\ast$~medium confidence. Min.: minutes in the window."
     )
     return (
-        "{\\scriptsize\\setlength{\\tabcolsep}{1.6pt}\n"
+        "{\\scriptsize\n"
         + tabular(colspec, header, lines[:half], align="[t]")
         + "\\hfill\n"
         + tabular(colspec, header, lines[half:], align="[t]")
