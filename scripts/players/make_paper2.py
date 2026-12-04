@@ -55,6 +55,7 @@ GENERATED = PAPER / "generated"
 POOL = PAPER / "data" / "pool.csv"
 README_FIGURE_DIR = ROOT / "docs" / "figures"
 README_FIGURES = (
+    "fig-pfirst",
     "fig-corrected-ranking",
     "fig-unmeasured-share",
     "fig-h3-parametric",
@@ -1823,8 +1824,16 @@ def table_v1() -> str:
                 ]
             )
         )
-    header = [row(["V1 rank", "Player", "Median rank", r"90\% rank interval", r"$P(\#1)$"])]
-    return "{\\footnotesize\n" + tabular("@{}rlrcr@{}", header, body) + "\\par}\n"
+    half = (len(body) + 1) // 2
+    header = [row(["V1", "Player", "Median", r"90\% interval", r"$P(\#1)$"])]
+    colspec = "@{}rlrcr@{}"
+    return (
+        "{\\scriptsize\\setlength{\\tabcolsep}{3pt}\n"
+        + tabular(colspec, header, body[:half], align="[t]")
+        + "\\hfill\n"
+        + tabular(colspec, header, body[half:], align="[t]")
+        + "\\par}\n"
+    )
 
 
 def table_recovery() -> str:
@@ -2656,7 +2665,7 @@ def table_firsts_by_dimension() -> str:
              *(tex(a) for a in aggregations)]),
     ]  # fmt: skip
     return (
-        "{\\footnotesize\\setlength{\\tabcolsep}{3pt}\n"
+        "{\\scriptsize\\setlength{\\tabcolsep}{3pt}\n"
         + tabular("@{}l" + "r" * (2 + n_fam + n_agg) + "@{}", header, body)
         + "\\par}\n"
     )
